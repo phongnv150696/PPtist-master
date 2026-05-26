@@ -1,0 +1,160 @@
+export const enum KEYS {
+  C = 'C',
+  X = 'X',
+  Z = 'Z',
+  Y = 'Y',
+  A = 'A',
+  G = 'G',
+  L = 'L',
+  F = 'F',
+  D = 'D',
+  B = 'B',
+  P = 'P',
+  O = 'O',
+  R = 'R',
+  T = 'T',
+  MINUS = '-',
+  EQUAL = '=',
+  DIGIT_0 = '0',
+  DELETE = 'DELETE',
+  UP = 'ARROWUP',
+  DOWN = 'ARROWDOWN',
+  LEFT = 'ARROWLEFT',
+  RIGHT = 'ARROWRIGHT',
+  ENTER = 'ENTER',
+  SPACE = ' ',
+  TAB = 'TAB',
+  BACKSPACE = 'BACKSPACE',
+  ESC = 'ESCAPE',
+  PAGEUP = 'PAGEUP',
+  PAGEDOWN = 'PAGEDOWN',
+  F5 = 'F5',
+}
+
+interface HotkeyItem {
+  type: string
+  key: string
+  children: {
+    label: string
+    key: string
+    value?: string
+  }[] 
+}
+
+export const HOTKEY_DOC: HotkeyItem[] = [
+  {
+    type: '通用',
+    key: 'common',
+    children: [
+      { label: '剪切', key: 'cut', value: 'Ctrl + X' },
+      { label: '复制', key: 'copy', value: 'Ctrl + C' },
+      { label: '粘贴', key: 'paste', value: 'Ctrl + V' },
+      { label: '粘贴为纯文本', key: 'pastePlain', value: 'Ctrl + Shift + V' },
+      { label: '快速复制粘贴', key: 'quickCopyPaste', value: 'Ctrl + D' },
+      { label: '全选', key: 'selectAll', value: 'Ctrl + A' },
+      { label: '撤销', key: 'undo', value: 'Ctrl + Z' },
+      { label: '恢复', key: 'redo', value: 'Ctrl + Y' },
+      { label: '删除', key: 'delete', value: 'Delete / Backspace' },
+      { label: '多选', key: 'multiSelect', value: '按住 Ctrl 或 Shift' },
+      { label: '打开搜索替换', key: 'openSearch', value: 'Ctrl + F' },
+      { label: '打印', key: 'print', value: 'Ctrl + P' },
+      { label: '关闭弹窗', key: 'closeModal', value: 'ESC' },
+    ],
+  },
+  {
+    type: '幻灯片放映',
+    key: 'presentation',
+    children: [
+      { label: '从头开始放映幻灯片', key: 'startFromStart', value: 'F5' },
+      { label: '从当前开始放映幻灯片', key: 'startFromCurrent', value: 'Shift + F5' },
+      { label: '切换上一页', key: 'prevPage', value: '↑ / ← / PgUp' },
+      { label: '切换下一页', key: 'nextPage', value: '↓ / → / PgDown' },
+      { label: '切换下一页', key: 'nextPage', value: 'Enter / Space' },
+      { label: '退出放映', key: 'exitPresentation', value: 'ESC' },
+    ],
+  },
+  {
+    type: '幻灯片编辑',
+    key: 'edit',
+    children: [
+      { label: '新建幻灯片', key: 'newSlide', value: 'Enter' },
+      { label: '移动画布', key: 'moveCanvas', value: 'Space + 鼠标拖拽' },
+      { label: '缩放画布', key: 'zoomCanvas', value: 'Ctrl + 鼠标滚轮' },
+      { label: '放大画布', key: 'zoomIn', value: 'Ctrl + =' },
+      { label: '缩小画布', key: 'zoomOut', value: 'Ctrl + -' },
+      { label: '使画布适应当前屏幕', key: 'resetZoom', value: 'Ctrl + 0' },
+      { label: '上一页（未选中元素）', key: 'prevSlideNoEl', value: '↑' },
+      { label: '下一页（未选中元素）', key: 'nextSlideNoEl', value: '↓' },
+      { label: '上一页', key: 'prevSlide', value: '鼠标上滚 / PgUp' },
+      { label: '下一页', key: 'nextSlide', value: '鼠标下滚 / PgDown' },
+      { label: '快速创建文本', key: 'createText', value: '双击空白处 / T' },
+      { label: '快速创建矩形', key: 'createRect', value: 'R' },
+      { label: '快速创建圆形', key: 'createCircle', value: 'O' },
+      { label: '快速创建线条', key: 'createLine', value: 'L' },
+      { label: '退出绘制状态', key: 'exitDraw', value: '鼠标右键' },
+    ],
+  },
+  {
+    type: '元素操作',
+    key: 'element',
+    children: [
+      { label: '移动', key: 'move', value: '↑ / ← / ↓ / →' },
+      { label: '锁定', key: 'lock', value: 'Ctrl + L' },
+      { label: '组合', key: 'group', value: 'Ctrl + G' },
+      { label: '取消组合', key: 'ungroup', value: 'Ctrl + Shift + G' },
+      { label: '置顶层', key: 'top', value: 'Alt + F' },
+      { label: '置底层', key: 'bottom', value: 'Alt + B' },
+      { label: '锁定宽高比例', key: 'lockRatio', value: '按住 Ctrl 或 Shift' },
+      { label: '快速复制', key: 'quickCopy', value: '按住 Ctrl + 拖拽' },
+      { label: '创建水平 / 垂直线条', key: 'createHVLine', value: '按住 Ctrl 或 Shift' },
+      { label: '切换焦点元素', key: 'switchFocus', value: 'Tab' },
+      { label: '确认图片裁剪', key: 'confirmClip', value: 'Enter' },
+      { label: '完成自定义形状绘制', key: 'confirmDraw', value: 'Enter' },
+    ],
+  },
+  {
+    type: '表格编辑',
+    key: 'table',
+    children: [
+      { label: '聚焦到下一个单元格', key: 'focusNext', value: 'Tab' },
+      { label: '移动焦点单元格', key: 'moveFocus', value: '↑ / ← / ↓ / →' },
+      { label: '在上方插入一行', key: 'insertRowAbove', value: 'Ctrl + ↑' },
+      { label: '在下方插入一行', key: 'insertRowBelow', value: 'Ctrl + ↓' },
+      { label: '在左侧插入一列', key: 'insertColLeft', value: 'Ctrl + ←' },
+      { label: '在右侧插入一列', key: 'insertColRight', value: 'Ctrl + →' },
+    ],
+  },
+  {
+    type: '图表数据编辑',
+    key: 'chart',
+    children: [
+      { label: '聚焦到下一行', key: 'focusNextRow', value: 'Enter' },
+    ],
+  },
+  {
+    type: '文本编辑',
+    key: 'text',
+    children: [
+      { label: '加粗', key: 'bold', value: 'Ctrl + B' },
+      { label: '斜体', key: 'italic', value: 'Ctrl + I' },
+      { label: '下划线', key: 'underline', value: 'Ctrl + U' },
+      { label: '行内代码', key: 'code', value: 'Ctrl + E' },
+      { label: '上角标', key: 'superscript', value: 'Ctrl + ;' },
+      { label: '下角标', key: 'subscript', value: `Ctrl + '` },
+      { label: '选中段落', key: 'selectParagraph', value: `ESC` },
+    ],
+  },
+  {
+    type: '其他快捷操作',
+    key: 'other',
+    children: [
+      { label: '添加图片 - 粘贴来自系统剪贴板的图片', key: 'addImgPaste' },
+      { label: '添加图片 - 将本地图片拖拽到画布中', key: 'addImgDrag' },
+      { label: '添加图片 - 在画布中粘贴SVG代码', key: 'addImgSvg' },
+      { label: '添加图片 - 粘贴来自 pexels 的图片链接', key: 'addImgPexels' },
+      { label: '添加文本 - 粘贴来自系统剪贴板的文字', key: 'addTextPaste' },
+      { label: '添加文本 - 将外部选中文字拖拽到画布中', key: 'addTextDrag' },
+      { label: '文本编辑 - 支持 markdown 语法创建列表和引用', key: 'addTextMarkdown' },
+    ],
+  },
+]

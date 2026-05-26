@@ -1,0 +1,409 @@
+﻿Một kiến trúc agentic hoàn chỉnh gồm:
+• Skills
+• MCP
+• Subagents
+• Hooks
+• Tools
+• Filesystem / Knowledge Sources
+• CLAUDE.md
+• Plugins
+Một AI Agent vận hành thực tế thì cần những lớp nào để vừa “biết việc”, vừa “làm được việc”, vừa “làm đúng cách”, lại vừa có thể mở rộng?
+Nói ngắn gọn:
+• Skills = dạy agent cách làm
+• MCP = cho agent khả năng kết nối
+• Subagents = cho agent khả năng phân vai / ủy quyền
+• Hooks = cho agent khả năng tự động hóa theo sự kiện
+• CLAUDE.md / filesystem = cho agent ngữ cảnh nền
+• Plugins = đóng gói tất cả thành đơn vị có thể cài đặt và tái sử dụng
+
+1) Section 1 – What are Skills?
+Skills được mô tả là:
+• Reusable instruction modules
+• Được nạp on-demand
+• Chứa: instructions, scripts, resources, templates
+• Có cơ chế progressive disclosure
+• Giống như training manuals for AI
+Đây là phần cực kỳ quan trọng.
+
+Skills là gì?
+Skill có thể hiểu là một gói hướng dẫn tái sử dụng được, chuyên dạy agent cách xử lý một loại công việc cụ thể.
+Ví dụ:
+• viết PRD
+• review code
+• phân tích đối thủ
+• soạn proposal
+• chuẩn hóa nội dung đào tạo
+• tạo email bán hàng
+• kiểm tra bug
+• phân tích dữ liệu đầu vào
+Nó không phải chỉ là một prompt ngắn. Một skill tốt thường bao gồm:
+• mục tiêu
+• cách tiếp cận
+• checklist
+• workflow
+• tiêu chuẩn đầu ra
+• template
+• ví dụ input/output
+• script hỗ trợ
+• tài nguyên tham chiếu
+
+Tại sao skill quan trọng?
+LLM bản thân rất mạnh về suy luận ngôn ngữ, nhưng không tự nhiên biết chuẩn nội bộ của doanh nghiệp, cũng không mặc định biết “cách công ty anh làm việc”.
+Skill chính là thứ đóng gói tri thức thực chiến.
+Ví dụ:
+• Agent marketing không chỉ “biết viết”.
+• Nó cần biết:
+o giọng văn thương hiệu
+o cấu trúc bài bán hàng
+o cách mở bài
+o insight khách hàng
+o CTA phù hợp
+o quy chuẩn hashtag
+o format nội dung cho từng kênh
+Tất cả những thứ đó chính là skill layer.
+
+“Loaded on-demand” nghĩa là gì?
+Agent không cần tải toàn bộ mọi hướng dẫn cùng lúc.
+Thay vào đó, khi gặp nhiệm vụ phù hợp, nó mới nạp skill cần thiết.
+Ví dụ:
+• Khi được giao “review code”, agent nạp skill code-review
+• Khi được giao “deploy app”, agent nạp skill deploy
+• Khi được giao “viết proposal”, agent nạp skill proposal-writing
+Điều này giúp:
+• tiết kiệm context
+• giảm nhiễu
+• tăng độ chính xác
+• dễ bảo trì
+
+Progressive disclosure là gì?
+Agent không cần đọc toàn bộ nội dung skill ngay từ đầu. Nó có thể:
+• đọc metadata trước
+• hiểu skill này dùng để làm gì
+• chỉ mở sâu phần cần thiết khi thật sự cần
+Giống như con người:
+• đầu tiên xem mục lục
+• sau đó mới mở chi tiết chương liên quan
+Cách này giúp hệ thống agent hoạt động hiệu quả hơn rất nhiều.
+
+Cấu trúc thư mục skills:
+• .claude/skills/deploy/SKILL.md
+• .claude/skills/code-review/SKILL.md
+• scripts/
+Điều đó cho thấy skill không chỉ là văn bản, mà có thể đi kèm:
+• file hướng dẫn
+• script
+• template
+• resource phụ trợ
+
+Kết luận phần này
+Skills = knowledge of how to do the work
+Nói cách khác: Skill là lớp biến một LLM chung chung thành một chuyên gia biết làm việc theo đúng phương pháp.
+
+2) Section 2 – Core Agent Loop
+Phần trung tâm của hình mô tả vòng lặp cốt lõi của agent:
+• Perceive
+• Reason
+• Act
+• Observe
+• Repeat
+Đây là xương sống của toàn bộ hệ thống.
+
+Perceive – Nhận thức đầu vào
+Agent tiếp nhận:
+• input từ người dùng
+• ngữ cảnh
+• câu hỏi
+• trạng thái hệ thống
+• dữ liệu từ tool / MCP / file
+Đây là bước “đọc tình huống”. 
+Nếu con người làm việc mà không hiểu bài toán, sẽ xử lý sai. Agent cũng vậy.
+
+Reason – Suy luận bước tiếp theo
+Sau khi nhận input, agent phải quyết định:
+• cần làm gì trước
+• dùng tool nào
+• có cần gọi MCP không
+• có cần gọi subagent không
+• đầu ra mong muốn là gì
+Đây là phần năng lực lập kế hoạch.
+
+Act – Hành động
+Trong hình ghi rõ:
+• tool call
+• code exec
+• API
+Tức là agent không chỉ “trả lời bằng chữ”, mà còn có thể thao tác thật:
+• gọi công cụ
+• truy vấn dữ liệu
+• chạy code
+• gọi API
+• lấy dữ liệu từ hệ thống ngoài
+
+Observe – Quan sát kết quả
+Sau khi hành động, agent không dừng ngay.
+Nó cần nhìn lại:
+• tool trả gì về
+• hành động thành công chưa
+• dữ liệu có đủ không
+• kết quả có lỗi không
+• có cần sửa hướng đi không
+Đây là chỗ tạo nên khả năng làm việc lặp, thay vì trả lời một phát rồi thôi.
+
+Repeat – Lặp lại
+Một agent mạnh không làm theo kiểu “1 lần là xong”, mà sẽ:
+. hiểu bài toán
+. thử hành động
+. xem phản hồi
+. chỉnh chiến lược
+. tiếp tục
+Đó chính là bản chất “agentic”.
+Vai trò của Skills, MCP, Subagents trong vòng lặp này
+• Skills teach expertise
+• MCP provides the instruments
+• Subagents do the work
+Có thể diễn giải như sau:
+• Skills dạy agent biết phải làm thế nào
+• MCP đưa cho agent cổng kết nối tới thế giới bên ngoài
+• Subagents là những “worker” chuyên trách để xử lý từng nhánh việc
+
+3) Section 3 – MCP Servers
+Đây là phần nói về MCP (Model Context Protocol).
+Trong hình, MCP Servers gồm các ví dụ như:
+• GitHub
+• Database
+• Slack
+và chú thích:
+• MCP = ability kết nối với thế giới bên ngoài
+
+MCP là gì theo cách dễ hiểu?
+Nếu skill là “cẩm nang nghiệp vụ”, thì MCP là “cổng giao tiếp” với hệ thống ngoài.
+Ví dụ agent muốn:
+• đọc repo GitHub
+• lấy dữ liệu từ database
+• đọc message trên Slack
+• lấy file từ Notion / Drive
+• truy cập CRM / ERP nội bộ
+Thì agent cần một lớp kết nối chuẩn hóa. Đó là MCP.
+MCP không thay skill
+Đây là chỗ nhiều người nhầm.
+MCP không dạy agent cách làm việc.
+MCP chỉ cho agent khả năng chạm vào dữ liệu, công cụ và hệ thống.
+Ví dụ:
+• Có MCP GitHub không đồng nghĩa với biết review code
+• Có MCP database không đồng nghĩa với biết phân tích kinh doanh
+• Có MCP Slack không đồng nghĩa với biết tổng hợp cuộc họp
+Muốn làm tốt, agent vẫn cần skill phù hợp.
+Quan hệ giữa MCP và tools
+Tools là chức năng thao tác.
+MCP là lớp kết nối chuẩn để truy cập các nguồn bên ngoài.
+Nói đơn giản:
+• Tool giống cái búa, cái máy khoan
+• MCP giống ổ cắm / cổng kết nối vào hệ thống
+• Skill là bản hướng dẫn dùng các công cụ đó đúng cách
+
+4) Section 4 – Filesystem / Knowledge Sources
+Hình vẽ một vùng riêng cho:
+• Filesystem
+• CLAUDE.md
+• Skill 1, Skill 2, Skill 3
+• Reference docs
+Đây là lớp nguồn tri thức nền.
+
+CLAUDE.md là gì?
+• Always-on context
+Tức là đây là file ngữ cảnh luôn đi cùng agent.
+Nó thường chứa:
+• agent là ai
+• nguyên tắc làm việc
+• tiêu chuẩn đầu ra
+• giọng điệu
+• ưu tiên
+• giới hạn
+• kiến thức chung của dự án
+• conventions nội bộ
+Nó không phải skill chuyên biệt, mà là nền tảng nhận diện và hành vi chung.
+
+Filesystem đóng vai trò gì?
+Filesystem chính là nơi agent có thể đọc:
+• tài liệu tham chiếu
+• file hướng dẫn
+• dữ liệu nội bộ
+• template
+• SOP
+• playbook
+• quy trình
+• tài nguyên nghiệp vụ
+Nếu skill là “cách làm”, thì filesystem là “chất liệu để làm”.
+
+Ý nghĩa thực tiễn trong doanh nghiệp
+Trong doanh nghiệp, lớp này tương đương với:
+• handbook
+• SOP
+• policy
+• guideline
+• proposal mẫu
+• báo giá mẫu
+• case study
+• brand guideline
+• tài liệu đào tạo
+• knowledge base
+Agent muốn làm tốt thì phải có nguồn tri thức chuẩn, sạch, có cấu trúc.
+
+5) Section 5 – Subagents
+Trong hình có 3 ví dụ:
+• Subagent 1: Code Reviewer
+• Subagent 2: Researcher
+• Subagent 3: Deployer
+kèm ghi chú:
+• isolated context
+• own model
+• own permissions
+
+Subagent là gì?
+Subagent là các agent con được gọi ra để làm một nhiệm vụ chuyên biệt.
+Thay vì một agent chính ôm hết mọi việc, nó có thể giao việc cho các agent phụ.
+Đây là cách thiết kế rất mạnh, vì nó giúp:
+• chia nhỏ nhiệm vụ
+• cô lập context
+• kiểm soát quyền
+• tăng chuyên môn hóa
+
+Tại sao phải dùng subagent?
+Nếu một agent vừa:
+• nghiên cứu
+• phân tích
+• code
+• deploy
+• tổng hợp báo cáo
+thì context rất dễ bị loãng.
+
+Dùng subagent giúp phân vai rõ:
+• researcher đi thu thập dữ liệu
+• analyst xử lý logic
+• writer tạo đầu ra
+• reviewer kiểm tra chất lượng
+• deployer thực thi kỹ thuật
+“Isolated context” quan trọng thế nào?
+Đây là điểm rất đáng chú ý.
+Mỗi subagent có thể có:
+• context riêng
+• model riêng
+• quyền riêng
+Ví dụ:
+• agent phân tích tài chính chỉ được xem dữ liệu tài chính
+• agent marketing chỉ được dùng brand guideline + campaign data
+• agent deploy được quyền dùng terminal, nhưng agent content thì không
+Đây là tư duy rất quan trọng khi xây enterprise AI.
+Không phải agent nào cũng nên thấy hết mọi thứ và làm được mọi thứ.
+
+6) Section 6 – Hooks
+Hooks trong hình gồm:
+• Pre-tool
+• Post-tool
+• On-edit
+• On-notification
+và ghi rất rõ:
+• Deterministic
+• Not controlled by LLM
+• Hooks = automation
+
+Hook là gì?
+Hook là các điểm kích hoạt tự động theo sự kiện.
+Ví dụ:
+• trước khi tool chạy → làm một việc
+• sau khi tool chạy xong → kiểm tra / ghi log
+• khi file thay đổi → kích hoạt kiểm tra
+• khi có notification → gửi cảnh báo
+
+Hook khác gì agent?
+Agent dựa vào suy luận.
+Hook dựa vào quy tắc cố định.
+Ví dụ:
+• nếu file bị sửa → chạy lint
+• nếu tool thất bại → log lỗi
+• nếu output được tạo → tự lưu vào thư mục đúng
+• nếu có bản nháp proposal → gửi sang reviewer
+Đây không cần LLM suy luận lại mỗi lần.
+
+Tại sao hook quan trọng?
+Vì không phải thứ gì cũng nên giao cho LLM quyết định.
+Trong hệ thống thực tế, có rất nhiều việc cần:
+• chắc chắn
+• lặp lại
+• không mơ hồ
+• kiểm soát được
+Hook phù hợp cho các tác vụ kiểu này.
+
+7) Section 7 – When to Use What?
+Đây là phần so sánh rất dễ nhớ trong hình:
+• Skills → training manual
+• MCP → USB-C port
+• Subagents → team members
+• Hooks → tripwires
+• CLAUDE.md → sticky note on monitor
+• Plugins → app package
+
+Diễn giải rất đơn giản:
+Khi nào dùng Skill?
+Khi anh muốn agent làm đúng nghiệp vụ, đúng phương pháp, đúng chuẩn.
+Khi nào dùng MCP?
+Khi agent cần kết nối ra bên ngoài.
+Khi nào dùng Subagent?
+Khi cần phân vai, chia việc, cô lập nhiệm vụ.
+Khi nào dùng Hook?
+Khi cần tự động hóa theo rule, không muốn phụ thuộc suy luận.
+Khi nào dùng CLAUDE. md?
+Khi cần giữ bản sắc, nguyên tắc, context nền xuyên suốt dự án.
+Khi nào dùng Plugin?
+Khi muốn đóng gói toàn bộ thành một bộ cài / đơn vị tái sử dụng.
+
+8) Section 8 – How They Stack Together
+Phần này mô tả “stack” của hệ thống:
+• Plugins
+• Skills
+• MCP
+• Tools
+• Subagents
+• Hooks
+• CLAUDE.md
+
+Ý nghĩa của stack này
+Một agent mạnh không đến từ một prompt hay một model.
+Nó đến từ nhiều lớp phối hợp:
+• lớp định danh
+• lớp tri thức
+• lớp kết nối
+• lớp hành động
+• lớp phân vai
+• lớp tự động hóa
+• lớp đóng gói
+Đây là lý do vì sao xây AI Agent bài bản khác hoàn toàn so với chỉ “chat với AI”.
+
+9) Section 9 – Real-World Example
+Hình đưa ví dụ: phân tích đối thủ và viết báo cáo.
+Chuỗi thực thi như sau:
+. CLAUDE.md nạp context dự án, thông tin công ty
+. Skill phù hợp được kích hoạt, ví dụ competitive-analysis
+. MCP được dùng để tìm dữ liệu từ Google Drive hoặc nguồn ngoài
+. Một subagent researcher đi thu thập dữ liệu
+. Một subagent analyst xem repo / dữ liệu / tài liệu kỹ thuật
+. Hook kích hoạt bước hậu xử lý như format output, chạy linter
+Đây là ví dụ rất thực tế, vì nó cho thấy:
+Một đầu ra tốt không đến từ một cú prompt, mà đến từ cả một hệ sinh thái phối hợp.
+
+Góc nhìn ứng dụng thực tiễn cho doanh nghiệp
+Nếu áp vào doanh nghiệp, anh có thể hiểu như sau:
+• CLAUDE.md = quy tắc chung của trợ lý AI doanh nghiệp
+• Skills = SOP, playbook, template, quy chuẩn từng phòng ban
+• MCP = kết nối CRM, Drive, Slack, ERP, database, email, GitHub
+• Subagents = trợ lý nghiên cứu, trợ lý viết, trợ lý kiểm tra, trợ lý triển khai
+• Hooks = tự động log, kiểm tra format, phân luồng, thông báo
+• Plugins = gói triển khai chuẩn cho từng use case
+Ví dụ trong CES Global:
+• Sales Agent
+• Marketing Research Agent
+• Proposal Writing Agent
+• Training Content Agent
+• LMS Packaging Agent
+• Internal Ops Agent
+Mỗi agent sẽ không chỉ cần prompt, mà cần đủ các lớp như trong sơ đồ này.

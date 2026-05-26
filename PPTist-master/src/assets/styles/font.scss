@@ -1,0 +1,9 @@
+$fonts: 'BeVietnamPro', 'NotoSerif', 'MiSans', 'Quicksand', 'DancingScript', 'Oswald', 'PlayfairDisplay', 'Raleway', 'Poppins', 'Nunito', 'Lora', 'FiraCode', 'Caveat', 'Pacifico', 'Righteous', 'Lobster', 'PermanentMarker', 'SourceSerif4', 'Inter', 'JetBrainsMono', 'Literata', 'Roboto', 'OpenSans', 'Montserrat', 'SourceSansPro', 'Merriweather';
+
+@each $font in $fonts {
+  @font-face {
+    font-display: swap;
+    font-family: $font;
+    src: url('../fonts/#{$font}.woff2') format('woff2');
+  }
+}
